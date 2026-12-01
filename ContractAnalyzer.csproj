@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ContractAnalyzer</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="ContractAnalyzer.Web/**" />
+    <Content Remove="ContractAnalyzer.Web/**" />
+    <EmbeddedResource Remove="ContractAnalyzer.Web/**" />
+    <None Remove="ContractAnalyzer.Web/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="SampleData\sample_contract.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

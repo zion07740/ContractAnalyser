@@ -1,0 +1,101 @@
+﻿@page "/"
+
+<PageTitle>Contract Analyzer</PageTitle>
+
+<main class="demo">
+    <header>
+        <h1>Contract Analyzer</h1>
+        <p>Paste a numbered contract and run the same C# analysis used by the console app.</p>
+    </header>
+
+    <section class="workspace">
+        <label for="contract">Contract text</label>
+        <textarea id="contract" @bind="_contractText" spellcheck="true"></textarea>
+        <button class="analyze" @onclick="Analyze">Analyze contract</button>
+    </section>
+
+    @if (_report is not null)
+    {
+        <section class="results">
+            <div class="summary @RiskClass(_report.OverallRisk)">
+                <span>Overall risk</span>
+                <strong>@_report.OverallRisk</strong>
+                <span>@_report.RiskScore points</span>
+            </div>
+
+            <h2>Clauses</h2>
+            @foreach (var clause in _report.Clauses)
+            {
+                <article class="clause">
+                    <div>
+                        <strong>@clause.Number. @clause.Title</strong>
+                        <small>@clause.Type</small>
+                    </div>
+                    @foreach (var risk in clause.Risks)
+                    {
+                        <p class="finding @RiskClass(risk.Level)">
+                            <b>@risk.Level</b> @risk.RuleName
+                        </p>
+                    }
+                </article>
+            }
+
+            @if (_report.MissingClauses.Count > 0)
+            {
+                <h2>Missing clauses</h2>
+                @foreach (var finding in _report.MissingClauses)
+                {
+                    <p class="finding @RiskClass(finding.Level)">
+                        <b>@finding.Level</b> @finding.RuleName
+                    </p>
+                }
+            }
+        </section>
+    }
+</main>
+
+@code {
+    private string _contractText = @"SERVICE AGREEMENT
+
+1. Term and Renewal
+This Agreement shall automatically renew for successive one-year terms unless cancelled.
+
+2. Termination
+The Provider may terminate this Agreement for convenience at any time with 5 days written notice.
+
+3. Payment Terms
+Overdue amounts accrue interest at 24% per annum.
+
+4. Confidentiality
+Confidential Information shall remain confidential indefinitely.
+
+5. Intellectual Property
+The Client hereby assigns all intellectual property and work product to the Provider.
+
+6. Indemnification
+The Client shall indemnify the Provider from any and all claims.
+
+7. Limitation of Liability
+The Client shall have unlimited liability for all damages.";
+
+    private AnalysisReport? _report;
+
+    private void Analyze()
+    {
+        if (string.IsNullOrWhiteSpace(_contractText))
+        {
+            _report = null;
+            return;
+        }
+
+        var clauses = new ClauseExtractor().Extract(_contractText);
+        _report = new RiskAnalyzer().Analyze(clauses);
+    }
+
+    private static string RiskClass(RiskLevel level) => level switch
+    {
+        RiskLevel.High => "high",
+        RiskLevel.Medium => "medium",
+        _ => "low"
+    };
+}

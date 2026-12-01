@@ -1,0 +1,32 @@
+SERVICE AGREEMENT
+This agreement is made between Alpha Corp ("Client") and Beta Solutions ("Provider").
+
+1. Term and Renewal
+This Agreement begins on the Effective Date and shall automatically renew for successive one-year terms unless cancelled.
+
+2. Termination
+The Provider may terminate this Agreement for convenience at any time. The Client may terminate only with 5 days written notice and upon payment of all outstanding fees.
+
+3. Payment Terms
+The Client shall pay all invoices within 15 days. Overdue amounts accrue interest at 24% per annum from the due date.
+
+4. Confidentiality
+Each party shall keep all Confidential Information secret and shall not disclose it to any third party, and this obligation survives indefinitely.
+
+5. Intellectual Property
+The Client hereby assigns to the Provider all rights, title and interest in any work product created under this Agreement.
+
+6. Indemnification
+The Client shall indemnify and hold harmless the Provider from any and all claims, losses and expenses arising from this Agreement.
+
+7. Limitation of Liability
+The Client shall have unlimited liability for any damages arising out of its use of the services.
+
+8. Non-Compete
+During the term and for two years afterwards, the Client shall not compete with the Provider or solicit its customers.
+
+9. Amendments
+The Provider may modify these terms at any time without notice by posting an update on its website.
+
+10. Services
+The Provider will use best efforts to deliver the services as it deems appropriate from time to time.
